@@ -10,13 +10,15 @@
 
 ## 1. 一键部署（推荐）
 
+`docker-compose.yml` 位于仓库根目录，直接执行即可：
+
 ```bash
 # 1) 准备环境变量（可选；不建也能用开发默认值启动）
-cp deploy/.env.example deploy/.env
-#    Windows: Copy-Item deploy\.env.example deploy\.env
+cp deploy/.env.example .env
+#    Windows: Copy-Item deploy\.env.example .env
 
 # 2) 起全栈（首次会自动构建前后端镜像）
-docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+docker compose up -d --build
 ```
 
 | 地址 | 说明 |
@@ -30,14 +32,14 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
 带监控栈启动：
 
 ```bash
-docker compose -f deploy/docker-compose.yml --profile observability up -d --build
+docker compose --profile observability up -d --build
 ```
 
 停止与清理：
 
 ```bash
-docker compose -f deploy/docker-compose.yml down        # 停止，保留数据卷
-docker compose -f deploy/docker-compose.yml down -v     # 停止并删除数据（不可恢复）
+docker compose down        # 停止，保留数据卷
+docker compose down -v     # 停止并删除数据（不可恢复）
 ```
 
 ### 演示账号
@@ -61,7 +63,7 @@ docker compose -f deploy/docker-compose.yml down -v     # 停止并删除数据�
 
 ```bash
 # 1) 只起中间件
-docker compose -f deploy/docker-compose.yml up -d mysql redis
+docker compose up -d mysql redis
 
 # 2) 后端（dev profile）
 cd backend && mvn spring-boot:run -pl co-bootstrap -Dspring-boot.run.profiles=dev

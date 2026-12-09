@@ -53,13 +53,13 @@ class DemoDataSeederIT {
         // 六个演示账号（管理员 / 教师 / 助教 / 三个学生）
         assertThat(count("SELECT COUNT(*) FROM id_user")).isEqualTo(6);
 
-        // 一门课、三个问题
+        // 一门课、二十个问题（答辩模板要求种子数据不少于 20 个问题）
         assertThat(count("SELECT COUNT(*) FROM id_course")).isEqualTo(1);
-        assertThat(count("SELECT COUNT(*) FROM qa_question")).isEqualTo(3);
+        assertThat(count("SELECT COUNT(*) FROM qa_question")).isEqualTo(20);
 
         // 回答、投票、评论、悬赏：演示时每个交互入口都有内容可点
-        assertThat(count("SELECT COUNT(*) FROM qa_answer")).isGreaterThanOrEqualTo(3);
-        assertThat(count("SELECT COUNT(*) FROM qa_vote")).isGreaterThanOrEqualTo(4);
+        assertThat(count("SELECT COUNT(*) FROM qa_answer")).isGreaterThanOrEqualTo(5);
+        assertThat(count("SELECT COUNT(*) FROM qa_vote")).isGreaterThanOrEqualTo(6);
         assertThat(count("SELECT COUNT(*) FROM qa_comment")).isGreaterThanOrEqualTo(1);
         assertThat(count("SELECT COUNT(*) FROM rep_bounty")).isGreaterThanOrEqualTo(1);
 

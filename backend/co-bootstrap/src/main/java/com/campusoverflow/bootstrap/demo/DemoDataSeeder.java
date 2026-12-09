@@ -162,6 +162,79 @@ public class DemoDataSeeder implements ApplicationRunner {
                 想知道它的分词粒度 `ngram_token_size` 如何影响检索效果和索引体积？
                 """, List.of("mysql", "全文检索")));
 
+        // 答辩演示数据集：模板要求种子数据不少于 20 个问题，这里补齐到 20 个，覆盖课程与技术标签。
+        Actor[] askers = {ming, hong, gang};
+        String[][] moreQuestions = {
+                {"ArrayList 扩容时为什么是 1.5 倍而不是 2 倍？",
+                        "源码里写的是 oldCapacity + (oldCapacity >> 1)。选 1.5 倍和 2 倍，在内存占用与数组复制次数上分别有什么权衡？",
+                        "java,集合"},
+                {"HashMap 为什么用红黑树而不是 AVL 树？",
+                        "链表长度到 8 会转成红黑树。既然都要平衡，为什么不用更严格的 AVL 树？",
+                        "数据结构,哈希"},
+                {"TCP 三次握手为什么不能简化成两次？",
+                        "如果只做两次握手，服务端如何确认客户端真的收到了自己的 SYN-ACK？请举一个失效场景。",
+                        "网络,tcp"},
+                {"进程与线程的上下文切换开销差在哪里？",
+                        "都说线程切换比进程轻，具体轻在哪几个部分？页表和 TLB 在其中起什么作用？",
+                        "操作系统,并发"},
+                {"索引失效的常见场景有哪些？",
+                        "建了索引但 EXPLAIN 里 type 还是 ALL，一般是因为什么？隐式类型转换也会导致失效吗？",
+                        "mysql,索引"},
+                {"Redis 缓存穿透、击穿、雪崩分别怎么防？",
+                        "这三个概念经常被混用。各自对应的场景和防范手段是什么？布隆过滤器应该用在哪一个？",
+                        "redis,缓存"},
+                {"Git rebase 和 merge 该在什么场景用？",
+                        "团队里有人坚持 rebase 保持线性历史，有人习惯 merge。公共分支和个人分支的推荐做法分别是什么？",
+                        "git,协作"},
+                {"单元测试里 Mock 和 Spy 的区别是什么？",
+                        "两者都能替换真实依赖，但一个默认什么都不做、一个默认走真实实现。实际写测试时如何选择？",
+                        "测试,java"},
+                {"React 中 useEffect 的依赖数组漏写会怎样？",
+                        "依赖数组漏了某个状态变量，会出现闭包拿到旧值的问题吗？如何定位这类 bug？",
+                        "前端,react"},
+                {"Docker 镜像分层是怎么复用已有层的？",
+                        "每次改一行代码都重新拉几百兆依赖很慢。多阶段构建和层缓存具体是怎么配合的？",
+                        "docker,部署"},
+                {"JVM 的 G1 和 CMS 该怎么选？",
+                        "低延迟场景下，G1 的可预测停顿模型相比 CMS 优势在哪？JDK 21 还应该考虑 CMS 吗？",
+                        "java,jvm"},
+                {"B+ 树为什么比 B 树更适合做数据库索引？",
+                        "两者都是多路平衡树。B+ 树把所有数据放在叶子节点、叶子之间再加链表，这个设计解决了什么问题？",
+                        "数据结构,数据库"},
+                {"乐观锁和悲观锁在并发写场景下怎么选？",
+                        "冲突少的时候乐观锁更划算，冲突多呢？版本号冲突后的重试应该如何限制？",
+                        "并发,数据库"},
+                {"静态方法能被 Spring AOP 代理吗？",
+                        "给静态方法加 @Transactional 没有任何效果，是因为代理机制本身不支持，还是调用的方式不对？",
+                        "spring-boot,aop"},
+                {"REST 分页用 page/size 还是 cursor？",
+                        "偏移分页在数据变动时会出现重复或漏项，游标分页怎么解决？代价是什么？",
+                        "接口设计,性能"},
+                {"为什么日志里不建议用字符串拼接？",
+                        "log.info(\"user=\" + id) 和 log.info(\"user={}\", id) 在性能与可读性上差异有多大？",
+                        "java,日志"},
+                {"前端打包体积过大该从哪里下手？",
+                        "首屏加载的 JS 有 500 KB 以上，除了拆包还有哪些手段？如何量化优化前后的收益？",
+                        "前端,性能"}
+        };
+        long[] moreIds = new long[moreQuestions.length];
+        for (int i = 0; i < moreQuestions.length; i++) {
+            moreIds[i] = questions.post(askers[i % askers.length], new PostQuestionCommand(courseId,
+                    moreQuestions[i][0], moreQuestions[i][1], List.of(moreQuestions[i][2].split(","))));
+        }
+        long a4 = answers.submit(teacher, moreIds[1], """
+                AVL 树要求左右子树高度差不超过 1，查询略快但插入删除的旋转次数明显更多；
+                HashMap 的读写比例远高于增删比例，红黑树用更宽松的平衡换来更少的调整，整体更划算。
+                """);
+        votes.cast(ming, TargetType.ANSWER, a4, 1);
+        long a5 = answers.submit(ta, moreIds[5], """
+                穿透是查不存在的数据，用布隆过滤器或空值缓存挡住；击穿是热点 key 过期，用互斥锁或逻辑过期；
+                雪崩是大量 key 同时失效，靠过期时间加随机抖动和降级预案。
+                """);
+        votes.cast(hong, TargetType.ANSWER, a5, 1);
+        votes.cast(ming, TargetType.QUESTION, moreIds[5], 1);
+        comments.post(gang, new PostCommentCommand(TargetType.ANSWER, a5, null, "三类问题终于分清了。"));
+
         log.info("演示数据初始化完成：管理员 admin01 / 教师 T2001 / 助教 TA3001 / 学生 2023001-2023003，密码 {}", PASSWORD);
     }
 }
