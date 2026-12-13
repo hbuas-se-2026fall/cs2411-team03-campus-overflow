@@ -100,7 +100,7 @@ docker compose -f deploy/docker-compose.yml --profile observability up -d --buil
 | `2023002` | 学生 | 小红 |
 | `2023003` | 学生 | 小刚 |
 
-演示数据包含 3 个问题：红黑树、Spring `@Transactional` 同类调用失效、MySQL ngram 全文索引。第二个问题带悬赏且**已在演示数据里完成采纳结算**，因此登录后通知中心能同时看到回答、徽章、悬赏获奖三类通知。
+演示数据包含 20 个问题（覆盖数据结构、Java、网络、数据库、前端、并发、缓存等主题），核心链路为：红黑树插入旋转、Spring `@Transactional` 同类调用失效、MySQL ngram 全文索引。第二个问题带悬赏且**已在演示数据里完成采纳结算**，因此登录后通知中心能同时看到回答、徽章、悬赏获奖三类通知。
 
 > 真实部署请把 `SPRING_PROFILES` 改成 `prod`，不要加载演示数据。
 
