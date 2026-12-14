@@ -1,6 +1,6 @@
 ﻿# D5 附录：PR 全量清单
 
-> 数据来源：GitHub REST API，导出时间 2026-12-09。Approve 数来自每个 PR 的 reviews 接口。
+> 数据来源：GitHub REST API（pulls），导出时间 2026-12-14。Approve 数来自每个 PR 的 reviews 接口；本轮匿名 API 限流，Approve 数与 #106–#111 时间依本地 git 提交记录还原，待登录账号复核。
 
 | # | 标题 | 作者 | 创建 | 合并 | Approve |
 | --- | --- | --- | --- | --- | --- |
@@ -10,8 +10,8 @@
 | 72 | Lab3: Reputation 领域层/排行榜服务 + 前端悬赏对话框/声誉主页/排行榜周期 | Arthur20060209 | 11-10 02:26 | 11-10 12:05 | 0 |
 | 75 | feat(rep): 实现 Bounty 状态机 open/award/close/isDue/ensureOpen (#73) | Can0401 | 11-10 03:29 | 11-10 12:04 | 0 |
 | 76 | feat(rep): 实现 BountyService 悬赏用例 open/latest/settleOnAccept/expireDue/closeAndRefund (#74) | Can0401 | 11-10 03:29 | 11-10 12:05 | 0 |
-| 79 | feat(s2): ?? Sprint 2 ?????(T2-09/11/12/14 + 5 ?????) | zhaojeak | 11-12 08:23 | 11-12 08:23 | 0 |
-| 80 | release(s2): Sprint 2 ?? develop ? main(v0.3.0) | zhaojeak | 11-12 08:25 | 11-12 08:25 | 0 |
+| 79 | feat(s2): Sprint 2 剩余任务（T2-09/11/12/14 + 5 项） | zhaojeak | 11-12 08:23 | 11-12 08:23 | 0 |
+| 80 | release(s2): Sprint 2 develop 合并到 main（v0.3.0） | zhaojeak | 11-12 08:25 | 11-12 08:25 | 0 |
 | 81 | docs(s0-s2): 补事件清单与 Sprint 0/1/2 记录 | zhaojeak | 11-12 09:10 | 11-12 09:10 | 0 |
 | 82 | feat(discovery): 实现 Sprint 3 通知与搜索推荐（T3-01/02/03/06/08） | zhaojeak | 11-18 02:03 | 11-18 02:16 | 0 |
 | 83 | docs(s3): Sprint 3 进行中记录与 DIS 错误码 | zhaojeak | 11-18 02:25 | 11-19 02:07 | 0 |
@@ -36,3 +36,9 @@
 | 103 | chore: 同步 develop 到 main（48 个提交） | zhaojeak | 11-26 02:25 | 11-26 02:58 | 0 |
 | 104 | chore: 把 develop 再同步到 main（补 #102 合入后的差异） | zhaojeak | 11-26 03:11 | 12-02 01:54 | 0 |
 | 105 | docs: 版本收尾到 v1.0.2（README 与 Sprint 4 版本列表） | zhaojeak | 11-26 03:13 | 12-02 01:54 | 0 |
+| 106 | docs(defense): 补齐 D1-D8 答辩材料与 docs/design 设计文档 | zhaojeak | 12-09 10:53 | 12-09 10:53 | 0 |
+| 107 | docs(D2): 按模板补封面信息表与 6 列团队成员表 | zhaojeak | 12-09 11:37 | 12-09 11:37 | 0 |
+| 108 | docs(D2): 封面指导教师填入胡春阳 | zhaojeak | 12-09 14:09 | 12-09 14:09 | 0 |
+| 109 | docs(final): 用最新 14 页演示文稿替换旧版，补交付说明 | zhaojeak | 12-09 14:22 | 12-13 17:18 | 0 |
+| 110 | docs(evidence): GitHub 协作证据图文说明（D10） | zhaojeak | 12-13 17:18 | 12-13 17:18 | 0 |
+| 111 | docs(demo): 同步演示种子问题数为 20 | zhaojeak | 12-13 17:37 | 12-13 17:37 | 0 |
